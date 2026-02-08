@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Module4.MainPage">
+    <ContentPage.Resources>
+        <Style TargetType="Border">
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Stroke" Value="Black"/>
+            <Setter Property="StrokeThickness" Value=".5"/>
+            <Setter Property="StrokeShape">
+                <Setter.Value>
+                    <RoundRectangle CornerRadius="10"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+    </ContentPage.Resources>
+
+    <Grid
+        ColumnDefinitions="*,*"
+        RowDefinitions="*,*,*,*,*">
+
+        <Label Grid.Row="0" 
+               Grid.ColumnSpan="2" 
+               Text="BMI Calculator" 
+               FontSize="40" 
+               VerticalOptions="Center"/>
+
+        <Border Grid.Row="1"
+            Grid.Column="0">
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                <Image x:Name="maleImage"     
+                       Source="male.png"
+                       Opacity="0.5"
+                       HeightRequest="100">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="MaleTapped"/>
+                    </Image.GestureRecognizers>
+                </Image>
+                <Label Text="Male" FontSize="16" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Grid.Row="1"
+                Grid.Column="1">
+            <VerticalStackLayout>
+                <Image x:Name="femaleImage" 
+                       Source="female.png" 
+                       Opacity="0.5"
+                       HeightRequest="100">
+            <Image.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="FemaleTapped"/>
+                </Image.GestureRecognizers>
+            </Image>
+                <Label Text="Female" FontSize="16" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Grid.Row="2" Grid.ColumnSpan="2">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Height(inches)" FontSize="16" HorizontalOptions="Center"/>
+                <Slider x:Name="heightSlider"
+                        Minimum="0" 
+                        Maximum="100" 
+                        Value="50"
+                        ValueChanged="HeightChanged"/>
+                <Label x:Name="heightLabel" Text="50" FontSize="16" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Grid.Row="3" Grid.ColumnSpan="2">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Weight(lbs)" FontSize="16" HorizontalOptions="Center"/>
+                <Slider x:Name="weightSlider"
+                        Minimum="0"
+                        Maximum="300"
+                        Value="90"
+                        ValueChanged="WeightChanged"/>
+                <Label x:Name="weightLabel" Text="100" FontSize="16" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <Button Grid.Row="4" 
+                Grid.Column="0" 
+                Grid.ColumnSpan="2" 
+                Text="Calculate your BMI"
+                Margin="10"
+                Clicked="BMICalulation">
+            
+        </Button>
+    </Grid>
+
+</ContentPage>
