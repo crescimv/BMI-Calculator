@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Module4.HealthRecommendationsPage"
+             Title="HealthRecommendationsPage">
+    <ContentPage.Resources>
+        <Style TargetType="Border">
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Stroke" Value="Black"/>
+            <Setter Property="StrokeThickness" Value=".5"/>
+            <Setter Property="StrokeShape">
+                <Setter.Value>
+                    <RoundRectangle CornerRadius="10"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+    <VerticalStackLayout>
+        <Label Text="Health Recommendations"
+               FontSize="16"
+               HorizontalOptions="Center" />
+
+        <Label Text="Category:" FontSize="16" />
+        <Label x:Name="categoryLabel"
+               FontSize="16"
+               HorizontalOptions="Center" />
+
+        <Label Text="Gender:" FontSize="16" />
+        <Label x:Name="genderLabel"
+               FontSize="16"
+               HorizontalOptions="Center" />
+
+        <Label Text="Recommendation:" FontSize="16" />
+        <Label x:Name="recommendationLabel"
+               FontSize="16"
+               HorizontalTextAlignment="Center" />
+
+        <Button Text="Results"
+                Clicked="GoToResults" />
+
+        <Button Text="Main"
+                Clicked="GoToMain" />
+
+
+    </VerticalStackLayout>
+</ContentPage>

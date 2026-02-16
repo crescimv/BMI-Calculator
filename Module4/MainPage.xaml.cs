@@ -32,7 +32,7 @@ namespace Module4
                 else if (bmi < 29) { category = "Overweight"; healthReccomendation = "Reduce processed foods and focus on portion control. Engage in regular aerobic exercises (e.g., jogging, swimming) and strength training. Drink plenty of water and track your progress."; }
                 else { category = "Obese"; healthReccomendation = "Consult a doctor for personalized guidance. Start with low-impact exercises (e.g., walking, cycling). Follow a structured weight-loss meal plan and consider behavioral therapy for lifestyle changes. Avoid sugary drinks and maintain a consistent sleep schedule."; }
             }
-            await DisplayAlertAsync("BMI Results", $"Gender: {selectedGender}\nBMI: {bmi:F1}\nCategory: {category}\n\n{healthReccomendation}", "OK");
+            await Navigation.PushAsync(new BMIResultPage(bmi, category, selectedGender, healthReccomendation));
 
 
         }
